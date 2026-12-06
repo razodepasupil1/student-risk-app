@@ -5,7 +5,7 @@ export default function FactorBars({ factors }: { factors: Factor[] }) {
   return (
     <div>
       <h3>Why this prediction?</h3>
-      <p className="muted small">Top factors compared with the average student. Red raises the estimated risk, green lowers it.</p>
+      <p className="muted small">Top factors compared with the average student. Red raises the estimated risk, blue lowers it.</p>
       <ul className="factors">
         {factors.map((f) => (
           <li key={f.feature}>

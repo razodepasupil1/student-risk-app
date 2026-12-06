@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
 import Disclaimer from "./components/Disclaimer";
 import Predict from "./pages/Predict";
@@ -6,7 +6,15 @@ import History from "./pages/History";
 import About from "./pages/About";
 
 export default function App() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    const saved = localStorage.getItem("student-risk-theme");
+    return saved === "dark" ? "dark" : "light";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("student-risk-theme", theme);
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   return (
     <div className="app-shell" data-theme={theme}>
