@@ -125,4 +125,7 @@ def predict(payload: StudentInput):
 def history(limit: int = Query(25, ge=1, le=100)):
     if not db.db_ready:
         return JSONResponse(status_code=503, content={"error": "Prediction history is temporarily unavailable."})
-    return {"items": db.recent_predictions(limit)}
+    items = db.recent_predictions(limit)
+    if items is None:
+        return JSONResponse(status_code=503, content={"error": "Prediction history is temporarily unavailable."})
+    return {"items": items}
