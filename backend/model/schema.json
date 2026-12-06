@@ -1,0 +1,97 @@
+{
+  "numeric": {
+    "year_level": {
+      "min": 1,
+      "max": 4,
+      "integer": true,
+      "required": true
+    },
+    "shs_gwa": {
+      "min": 60,
+      "max": 100,
+      "required": true
+    },
+    "attendance_rate": {
+      "min": 0,
+      "max": 100,
+      "required": true
+    },
+    "weekly_study_hours": {
+      "min": 0,
+      "max": 80,
+      "required": false
+    },
+    "works_part_time": {
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "required": true
+    },
+    "commute_minutes": {
+      "min": 0,
+      "max": 300,
+      "required": false
+    },
+    "lms_logins_per_week": {
+      "min": 0,
+      "max": 60,
+      "required": true
+    },
+    "avg_quiz_score": {
+      "min": 0,
+      "max": 100,
+      "required": true
+    },
+    "scholarship": {
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "required": true
+    }
+  },
+  "categorical": {
+    "program": [
+      "BSCS",
+      "BSEMC",
+      "BSIS",
+      "BSIT"
+    ],
+    "shs_strand": [
+      "ABM",
+      "GAS",
+      "HUMSS",
+      "STEM",
+      "TVL"
+    ],
+    "internet_access": [
+      "Home WiFi",
+      "Mobile Data"
+    ],
+    "monthly_family_income": [
+      "Below 10k",
+      "10k-20k",
+      "20k-40k",
+      "40k-80k",
+      "Above 80k"
+    ]
+  },
+  "feature_order": [
+    "program",
+    "year_level",
+    "shs_strand",
+    "shs_gwa",
+    "attendance_rate",
+    "weekly_study_hours",
+    "works_part_time",
+    "commute_minutes",
+    "internet_access",
+    "monthly_family_income",
+    "lms_logins_per_week",
+    "avg_quiz_score",
+    "scholarship"
+  ],
+  "feature_medians": {
+    "weekly_study_hours": 8.7,
+    "commute_minutes": 42.0
+  }
+}
