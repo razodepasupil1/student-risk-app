@@ -25,6 +25,8 @@ def _make_engine():
     url = os.getenv("DATABASE_URL", "sqlite:///./local.db")
     kwargs = {"pool_pre_ping": True}
     if url.startswith("mysql"):
+        if url.startswith("mysql://"):
+            url = url.replace("mysql://", "mysql+pymysql://", 1)
         # TiDB Cloud requires TLS
         kwargs.update(pool_recycle=300, connect_args={"ssl": {"ca": os.getenv("DB_SSL_CA", certifi.where())}})
     return create_engine(url, **kwargs)
